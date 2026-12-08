@@ -29,7 +29,7 @@ done
 
 ## Install Symlinks Across Agent Profiles
 
-Clone this repository locally and run [`scripts/install-links.sh`](scripts/install-links.sh) to symlink every skill in `skills/*` into your local agent skill directories (`~/.agents/skills`, `~/.claude/skills`, `~/.codex/skills`, `~/.config/opencode/skills`, `~/.copilot/skills`, `~/.cursor/skills`, `~/.gemini/skills`):
+Clone this repository locally and run [`scripts/install-links.sh`](scripts/install-links.sh) to symlink every skill in `skills/*` into your local agent skill directories (`~/.agents/skills`, `~/.claude/skills`, `~/.codex/skills`, `~/.config/opencode/skills`, `~/.copilot/skills`, `~/.cursor/skills`, `~/.gemini/skills`, `~/.freehand/skills`, and `~/Tools/freehand/home/skills` / `$FREEHAND_HOME/skills`):
 
 ```bash
 git clone https://github.com/wikip-co/research-skills.git ~/Projects/research-skills
@@ -61,6 +61,10 @@ These skills intentionally avoid hardcoding personal paths or secrets. Configure
 - `RESEARCH_POLICY_FILE` / `RESEARCH_SKILL_FILE` — Editorial policy and distilled rules Markdown files for `wiki-research-publisher`
 - `SOURCE_ARCHIVE_DIR` / `PROTON_DRIVE_ROOT` — Local archive root and optional Proton Drive folder
 - `CLOUDINARY_URL` (or `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`) — Cloudinary credentials
+
+## Optimizing Skills & Judges After Reviewing PRs
+
+Once you have reviewed ~15–30 wiki draft PRs, see [`docs/skill-optimization.md`](docs/skill-optimization.md) for the offline `EvalOpt` + `SkillOpt` (`skillopt-sleep`) workflow to evolve a calibrated quality judge and text-space-optimized skills for frozen local models like `freehand-local`.
 
 ## License
 

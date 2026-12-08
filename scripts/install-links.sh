@@ -12,7 +12,12 @@ DEFAULT_TARGETS=(
   "$HOME/.copilot/skills"
   "$HOME/.cursor/skills"
   "$HOME/.gemini/skills"
+  "$HOME/.freehand/skills"
+  "$HOME/Tools/freehand/home/skills"
 )
+if [[ -n "${FREEHAND_HOME:-}" ]]; then
+  DEFAULT_TARGETS+=("${FREEHAND_HOME%/}/skills")
+fi
 
 MODE="install"
 CUSTOM_TARGETS=()
@@ -46,12 +51,19 @@ while [[ $# -gt 0 ]]; do
 done
 
 TARGETS=()
+declare -A SEEN_TARGETS=()
 if [[ ${#CUSTOM_TARGETS[@]} -gt 0 ]]; then
-  TARGETS=("${CUSTOM_TARGETS[@]}")
+  for dir in "${CUSTOM_TARGETS[@]}"; do
+    if [[ -z "${SEEN_TARGETS[$dir]:-}" ]]; then
+      SEEN_TARGETS["$dir"]=1
+      TARGETS+=("$dir")
+    fi
+  done
 else
   for dir in "${DEFAULT_TARGETS[@]}"; do
     parent="$(dirname "$dir")"
-    if [[ -d "$dir" || -d "$parent" ]]; then
+    if [[ ( -d "$dir" || -d "$parent" ) && -z "${SEEN_TARGETS[$dir]:-}" ]]; then
+      SEEN_TARGETS["$dir"]=1
       TARGETS+=("$dir")
     fi
   done
