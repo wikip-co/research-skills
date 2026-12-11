@@ -98,33 +98,35 @@ markdown-wiki-tools --repo "$RESEARCH_WIKI_REPO" \
   lint --limit 20
 ```
 
-### 7. Assemble Packet, Dry-Run Draft & Publish Draft PR
+### 7. Assemble Packet, Author Plan, Dry-Run Draft & Publish Draft PR
 
-Combine `/tmp/scrape.json` (`result`), `/tmp/study-type.json`, and `/tmp/archive.json` into a source packet JSON file (`/tmp/packet.json`), then **always dry-run `draft` first**:
+Combine `/tmp/scrape.json` (`result`), `/tmp/study-type.json`, and `/tmp/archive.json` into a source packet JSON file (`/tmp/packet.json`).
 
-```bash
-wiki-research-publisher \
-  --policy "$RESEARCH_POLICY_FILE" \
-  ${RESEARCH_SKILL_FILE:+--skill "$RESEARCH_SKILL_FILE"} \
-  draft \
-  --packet /tmp/packet.json \
-  --repo "$RESEARCH_WIKI_REPO" \
-  ${RESEARCH_WIKI_DOMAIN:+--domain "$RESEARCH_WIKI_DOMAIN"} \
-  --candidates-json /tmp/candidates.json
-```
+**Preferred (agent-orchestrated, single-session — zero nested LLM calls & zero KV-cache eviction on single-slot local servers):**
+1. Read `$RESEARCH_POLICY_FILE` (and `$RESEARCH_SKILL_FILE` if set) plus the target candidate page in `$RESEARCH_WIKI_REPO`.
+2. Author `/tmp/plan.json` directly in your current session (`action`, `target_path`, `target_entity`, `study_type`, `tags`, `bullets` with verbatim `source_quote`, `heading`, `subsection`, `claim_kind`, `evidence_scope`).
+3. Validate `/tmp/plan.json` deterministically:
+   ```bash
+   wiki-research-publisher validate-plan --packet /tmp/packet.json --plan /tmp/plan.json
+   ```
+4. Dry-run `draft --plan` first (no LLM call; renders Markdown diff & checks formatting):
+   ```bash
+   wiki-research-publisher draft \
+     --packet /tmp/packet.json \
+     --plan /tmp/plan.json \
+     --repo "$RESEARCH_WIKI_REPO" \
+     ${RESEARCH_WIKI_DOMAIN:+--domain "$RESEARCH_WIKI_DOMAIN"}
+   ```
+5. Only run `publish --plan` when explicitly authorized by the user:
+   ```bash
+   wiki-research-publisher publish \
+     --packet /tmp/packet.json \
+     --plan /tmp/plan.json \
+     --repo "$RESEARCH_WIKI_REPO" \
+     ${RESEARCH_WIKI_DOMAIN:+--domain "$RESEARCH_WIKI_DOMAIN"}
+   ```
 
-Review the proposed Markdown diff and validation report. Only run `publish` when explicitly authorized by the user:
-
-```bash
-wiki-research-publisher \
-  --policy "$RESEARCH_POLICY_FILE" \
-  ${RESEARCH_SKILL_FILE:+--skill "$RESEARCH_SKILL_FILE"} \
-  publish \
-  --packet /tmp/packet.json \
-  --repo "$RESEARCH_WIKI_REPO" \
-  ${RESEARCH_WIKI_DOMAIN:+--domain "$RESEARCH_WIKI_DOMAIN"} \
-  --candidates-json /tmp/candidates.json
-```
+*(Alternative for headless/cron scripts without an active orchestrating agent: omit `--plan` and pass `--policy "$RESEARCH_POLICY_FILE" --backend local` or `--backend freehand` to let `wiki-research-publisher` call the LLM itself. Never pass `--backend freehand` from inside an already-running `freehand-local` session.)*
 
 - Always open **draft PRs** by default (never pass `--ready` or auto-merge unless explicitly instructed).
 - If figures/images need hosting for the article, upload them via `cloudinary-uploader upload <files...> --validate-url`.
