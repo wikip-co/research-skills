@@ -80,6 +80,15 @@ for target_dir in "${TARGETS[@]}"; do
   case "$MODE" in
     install)
       mkdir -p "$target_dir"
+      # Prune stale symlinks pointing to removed skills inside this repo
+      for existing in "$target_dir"/*; do
+        [[ -L "$existing" ]] || continue
+        target="$(readlink "$existing")"
+        if [[ "$target" == "$SKILLS_DIR/"* && ! -f "$target/SKILL.md" ]]; then
+          rm "$existing"
+          echo "pruned   $existing (removed skill)"
+        fi
+      done
       for skill_path in "${SKILLS[@]}"; do
         skill_name="$(basename "$skill_path")"
         link_path="$target_dir/$skill_name"

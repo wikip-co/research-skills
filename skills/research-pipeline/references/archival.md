@@ -1,13 +1,6 @@
----
-name: source-archival
-description: Archive immutable PDF, HTML, and PNG screenshot copies of web/academic sources (with optional Proton Drive upload) using source-archiver, and upload/manage single or batch media assets on Cloudinary using cloudinary-uploader.
----
+# Source Archival & Media Uploads Reference
 
-# Source Archival & Media Uploads
-
-Use this skill when preserving immutable archival copies of academic papers or web references (`source-archiver`) or uploading/managing article figures and images on Cloudinary (`cloudinary-uploader`).
-
-## 1. Archive an Academic or Web Source (`source-archiver`)
+## 1. Immutable Source Archival (`source-archiver`)
 
 ### Multi-tier capture (PDF → HTML → optional Proton Drive upload)
 
@@ -19,13 +12,13 @@ source-archiver capture "$URL" \
 ```
 
 Useful flags:
-- `--pdf-url <url>` (repeatable) — supply known PDF URLs directly (e.g. `citation_pdf_url` from `scholar-scraper`)
+- `--pdf-url <url>` (repeatable) — pass known PDF URLs directly (e.g. `citation_pdf_url` from `scholar-scraper`)
 - `--unpaywall-email <email>` — enable Unpaywall OA PDF discovery
-- `--tiers <list>` — override tier order
-- `--upload-proton` — upload the resulting immutable archive to Proton Drive (configure `--proton-root` / `--proton-subdir` or env file via `--env-file`)
+- `--tiers <list>` — override capture tier order
+- `--upload-proton` — upload archived artifact to Proton Drive (`--proton-root`, `--proton-subdir`, `--proton-cli`, or `--env-file`)
 - `--no-public-url` — skip generating a public viewer link on Proton Drive
 
-### Dry-run PDF candidate discovery (no download)
+### Dry-run PDF candidate discovery
 
 ```bash
 source-archiver discover-pdf "$URL" ${DOI:+--doi "$DOI"}
@@ -39,8 +32,7 @@ source-archiver screenshot "$URL" \
   --full-page \
   ${TITLE:+--title "$TITLE"}
 ```
-
-(Cookie banners, modals, and sticky overlays are stripped automatically unless `--keep-overlays` is passed.)
+*(Cookie banners, modals, and sticky overlays are stripped automatically unless `--keep-overlays` is passed.)*
 
 ### Upload an existing local archive file
 
@@ -48,43 +40,35 @@ source-archiver screenshot "$URL" \
 source-archiver upload ./archives/paper.pdf --proton-subdir "research/2026"
 ```
 
-Always check the returned JSON for `sha256`, `archive_path`, `format`, and (when uploaded) `remote_path` / `public_url`.
+Verify `sha256`, `archive_path`, `format`, and (when uploaded) `remote_path` / `public_url` in the JSON result.
 
 ---
 
-## 2. Upload & Manage Images on Cloudinary (`cloudinary-uploader`)
+## 2. Cloudinary Media Uploads (`cloudinary-uploader`)
 
 Credentials are loaded from `CLOUDINARY_URL` (or `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`) via environment or `--env-file`.
 
-### Single-file upload
-
 ```bash
+# Single file
 cloudinary-uploader upload ./figure1.png \
   --folder "wiki/figures" \
   --tag "research" \
   --validate-url
-```
 
-### Batch / multi-file or directory upload
-
-```bash
-# Multiple explicit files
+# Batch multiple files
 cloudinary-uploader upload img1.png img2.webp img3.jpg \
   --folder "wiki/figures" \
   --concurrency 4 \
   --validate-url
 
-# Whole directory with extension filter
+# Batch directory with extension filter
 cloudinary-uploader upload ./exports/ \
   --recursive \
   --ext png,jpg,webp \
   --folder "wiki/figures" \
   --check-exists
-```
 
-### Inspect, list, download, or delete assets
-
-```bash
+# Inspect, list, or download
 cloudinary-uploader exists "wiki/figures/figure1"
 cloudinary-uploader info "wiki/figures/figure1"
 cloudinary-uploader list --prefix "wiki/figures/"

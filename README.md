@@ -1,13 +1,13 @@
 # research-skills
 
-Reusable AI coding-agent skills (`SKILL.md`) for the standalone `wikip-co` research toolchain:
+Reusable AI coding-agent skill (`SKILL.md` + on-demand `references/`) for the standalone `wikip-co` research toolchain (`scholar-alerts`, `scholar-scraper`, `study-type-classifier`, `source-archiver`, `markdown-wiki-tools`, `wiki-research-publisher`, `cloudinary-uploader`):
 
-| Skill | Purpose | CLIs Used |
-| --- | --- | --- |
-| [`research-pipeline`](skills/research-pipeline/SKILL.md) | End-to-end research workflow: sync & triage Scholar alerts → check duplicates → scrape & enrich → classify study type → archive source → match wiki pages → draft/publish PR → mark processed | All 7 CLIs |
-| [`scholar-scraping`](skills/scholar-scraping/SKILL.md) | Targeted scholarly article & PDF acquisition, backend selection (`http`, `browse`, `firecrawl`, `scrapling`, `agent-browser`, `flaresolverr`, `browser-use`), OA-PDF recovery, and study-type classification | `scholar-scraper`, `study-type-classifier` |
-| [`wiki-maintenance`](skills/wiki-maintenance/SKILL.md) | Search, entity matching, frontmatter/route/footnote linting, tag consolidation, and duplicate-citation checks across Markdown wikis | `markdown-wiki-tools` |
-| [`source-archival`](skills/source-archival/SKILL.md) | Immutable PDF/HTML/PNG source archival with optional Proton Drive upload, plus single/batch Cloudinary media uploads | `source-archiver`, `cloudinary-uploader` |
+| Path | Purpose |
+| --- | --- |
+| [`skills/research-pipeline/SKILL.md`](skills/research-pipeline/SKILL.md) | Primary lean skill covering the full end-to-end research pipeline (single-session `--plan` publishing) and standalone tool usage |
+| [`skills/research-pipeline/references/scraping.md`](skills/research-pipeline/references/scraping.md) | `scholar-scraper` backend selection, OA-PDF fallback, validation issues, benchmarks & `study-type-classifier` |
+| [`skills/research-pipeline/references/wiki-tools.md`](skills/research-pipeline/references/wiki-tools.md) | `markdown-wiki-tools` duplicate citation checks, page matching, search, lint & tag audits |
+| [`skills/research-pipeline/references/archival.md`](skills/research-pipeline/references/archival.md) | `source-archiver` PDF/HTML/PNG archival + Proton Drive upload, and `cloudinary-uploader` single/batch uploads |
 
 ## Prerequisites
 

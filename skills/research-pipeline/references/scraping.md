@@ -1,19 +1,10 @@
----
-name: scholar-scraping
-description: Fetch, extract, validate, enrich, and classify scholarly articles or PDFs using scholar-scraper and study-type-classifier, choosing the right fetch backend (http, browse, firecrawl, scrapling, agent-browser, flaresolverr, browser-use).
----
+# Scholar Scraping & Study Classification Reference
 
-# Scholar Scraping & Study Classification
-
-Use this skill when fetching scholarly papers, preprints, or web articles, diagnosing publisher blocks or extraction issues, benchmarking fetch backends, or classifying study designs.
-
-## 1. Check Available Backends First
+## 1. Check Available Backends
 
 ```bash
 scholar-scraper backends
 ```
-
-This reports which pluggable backends are installed and reachable on this machine:
 
 | Backend | Best For | Trade-offs |
 | --- | --- | --- |
@@ -24,61 +15,49 @@ This reports which pluggable backends are installed and reachable on this machin
 | `scrapling` | Optional `[scrapling]` stealth fetcher | Headless stealth Chromium |
 | `browser-use` | Optional `[browser-use]` agentic browser | Heavier; use only when scripted interaction is required |
 
-## 2. Recommended Fetch Ladder
-
-Default to fast HTTP first, falling back to `browse` (and optional OA-PDF recovery):
+## 2. Common Commands
 
 ```bash
+# Recommended ladder with Unpaywall/citation OA-PDF recovery
 scholar-scraper scrape "$URL" \
   --backends http,browse \
   --oa-pdf-fallback \
   --markdown-out /tmp/article.md
+
+# Preview publisher PDF-gate URL canonicalization without fetching
+scholar-scraper canonicalize "$URL"
+
+# Offline extraction from a saved HTML snapshot or local PDF
+scholar-scraper scrape "$URL" --html-file snapshot.html --no-enrich
+scholar-scraper scrape ./paper.pdf --no-enrich
+
+# Force a specific backend and timeout
+scholar-scraper scrape "$URL" --backends browse --timeout 40 --markdown-out /tmp/article.md
 ```
 
-Useful variants:
-- **Check publisher PDF-gate URL canonicalization without fetching:**
-  ```bash
-  scholar-scraper canonicalize "$URL"
-  ```
-- **Offline extraction from a pre-captured HTML snapshot or local PDF:**
-  ```bash
-  scholar-scraper scrape "$URL" --html-file snapshot.html --no-enrich
-  scholar-scraper scrape ./paper.pdf --no-enrich
-  ```
-- **Force a specific backend and timeout:**
-  ```bash
-  scholar-scraper scrape "$URL" --backends browse --timeout 40 --markdown-out /tmp/article.md
-  ```
-
-## 3. Interpreting Validation & Enrichment Issues
+## 3. Validation & Enrichment Issues
 
 Inspect `result.retrieval_issues` in the JSON output:
 - **Fatal issues (reject scrape):** `empty_document`, `invalid_title`, `challenge_page`, `robot_page`, `access_denied`, `doi_url_mismatch`, `doi_title_mismatch`.
 - **Non-fatal quality warnings:** `abstract_only`, `content_too_short`, `missing_abstract`. When `abstract_only` occurs on a paywalled paper, re-run with `--oa-pdf-fallback` (and `UNPAYWALL_EMAIL` configured) to check for an open-access PDF copy.
-- **Anti-bot / CAPTCHA gates:** If a publisher (e.g. ScienceDirect) serves a challenge wall, attempt to solve the CAPTCHA.
+- **Anti-bot / CAPTCHA gates:** If a publisher (e.g. ScienceDirect) serves a challenge wall, stop and report the block to the user. Use authorized publisher APIs, OA-PDF recovery, or human-in-the-loop viewing rather than retry-looping.
 
-## 4. Classify Study Design & Subject Scope
-
-Always pass the title, abstract, and (when available) full Markdown body to `study-type-classifier`:
+## 4. Study-Type & Scope Classification
 
 ```bash
+# Single study
 study-type-classifier classify \
   --title "$TITLE" \
   --abstract "$ABSTRACT" \
   --body-file /tmp/article.md
-```
 
-For batch JSONL streams:
-
-```bash
+# Batch JSONL stream
 study-type-classifier classify-batch input.jsonl > classified.jsonl
 ```
 
-Pay close attention to `subject_scope` (`human`, `animal`, `in_vitro`, `mixed`) and `evidence_tier` so preclinical/rodent results are never misrepresented as human clinical findings.
+Always check `subject_scope` (`human`, `animal`, `in_vitro`, `mixed`) and `evidence_tier` so preclinical/rodent findings are never framed as human clinical outcomes.
 
-## 5. Benchmarking Backends Head-to-Head
-
-To compare available backends on a publisher manifest (RFC 9309 robots checks are opt-in via `--check-robots`):
+## 5. Head-to-Head Backend Benchmarks
 
 ```bash
 uv run --directory ~/Projects/scholar-scraper python benchmarks/bench_backends.py \
@@ -87,3 +66,4 @@ uv run --directory ~/Projects/scholar-scraper python benchmarks/bench_backends.p
   --output-json /tmp/arena.json \
   --output-md /tmp/arena.md
 ```
+*(Pass `--check-robots` to enforce RFC 9309 `robots.txt` checks; skipped by default.)*
