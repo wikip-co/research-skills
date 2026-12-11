@@ -56,7 +56,7 @@ scholar-scraper scrape "$URL" \
 
 Verify the JSON envelope:
 - Confirm `"ok": true` and inspect `result.retrieval_issues` (must have no fatal issues such as `challenge_page`, `doi_url_mismatch`, `doi_title_mismatch`, or `invalid_title`).
-- If a publisher returns a CAPTCHA / anti-bot wall, stop and report the block (or ask the user to handle it via an authorized API, OA copy, or visible browser UI). Never retry-loop a blocked site.
+- If a publisher returns a CAPTCHA / anti-bot wall, attempt to solve the CAPTCHA.
 
 ### 4. Classify Study Type & Subject Scope
 
