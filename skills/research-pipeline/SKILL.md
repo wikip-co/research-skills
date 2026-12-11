@@ -80,6 +80,7 @@ Combine `/tmp/scrape.json` (`result`), `/tmp/study-type.json`, and `/tmp/archive
 **Preferred for agent-orchestrated runs (single session, zero nested LLM calls, zero KV-cache eviction on single-slot local servers):**
 1. Read `$RESEARCH_POLICY_FILE` (and `$RESEARCH_SKILL_FILE` if set) plus the target wiki file.
 2. Author `/tmp/plan.json` directly (`action`, `target_path`, `target_entity`, `study_type`, `tags`, `bullets` with verbatim `source_quote`, `heading`, `subsection`, `claim_kind`, `evidence_scope`).
+   - Only include biological, pharmacological, or clinical **findings/outcomes** — omit pure methods, formulation, or synthesis/fabrication descriptions (e.g., how a hydrogel or assay was constructed). A concise outcome-level recap bullet under the primary condition subsection is acceptable even when individual mechanisms appear in other subsections.
 3. Validate deterministically:
    ```bash
    wiki-research-publisher validate-plan --packet /tmp/packet.json --plan /tmp/plan.json
