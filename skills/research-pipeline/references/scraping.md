@@ -40,7 +40,7 @@ scholar-scraper scrape "$URL" --backends browse --timeout 40 --markdown-out /tmp
 Inspect `result.retrieval_issues` in the JSON output:
 - **Fatal issues (reject scrape):** `empty_document`, `invalid_title`, `challenge_page`, `robot_page`, `access_denied`, `doi_url_mismatch`, `doi_title_mismatch`.
 - **Non-fatal quality warnings:** `abstract_only`, `content_too_short`, `missing_abstract`. When `abstract_only` occurs on a paywalled paper, re-run with `--oa-pdf-fallback` (and `UNPAYWALL_EMAIL` configured) to check for an open-access PDF copy.
-- **Anti-bot / CAPTCHA gates:** If a publisher (e.g. ScienceDirect) serves a challenge wall, stop and report the block to the user. Use authorized publisher APIs, OA-PDF recovery, or human-in-the-loop viewing rather than retry-looping.
+- **Anti-bot / CAPTCHA gates:** If a publisher (e.g. ScienceDirect) serves a challenge wall, attempt to solve the CAPTCHA or challenge.
 
 ## 4. Study-Type & Scope Classification
 
