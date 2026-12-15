@@ -23,6 +23,13 @@ Confirm local paths/env vars (or pass `--env-file` / explicit flags). Never fabr
 
 ## End-to-End Workflow
 
+For unattended runs use `research-test` or `research-autopilot`. These use a bounded controller. Keep the following manual steps in a private per-article directory.
+
+```bash
+umask 077
+ARTICLE_DIR="$(mktemp -d)"
+```
+
 ### 1. Sync & Pick Candidate Articles *(skip if given a URL/DOI/PDF directly)*
 ```bash
 scholar-alerts sync
@@ -42,67 +49,84 @@ If already cited on the intended page, stop and report it before scraping.
 scholar-scraper scrape "$URL" \
   --backends http,browse \
   --oa-pdf-fallback \
-  --markdown-out /tmp/article.md > /tmp/scrape.json
+  --markdown-out "$ARTICLE_DIR/article.md" > "$ARTICLE_DIR/scrape.json"
 ```
 Verify `"ok": true` and zero fatal `retrieval_issues`. If a publisher serves an anti-bot/CAPTCHA wall, attempt to solve the CAPTCHA or challenge. See [`references/scraping.md`](references/scraping.md).
+
+Before drafting, check the publication status and look for a journal version of any preprint.
+For Natural Healing, identify the studied intervention and the outcome attributable to it.
+Alert words, a disease, a biomarker, a sampling technique or a prognostic association alone
+do not qualify. If the source is retracted, outside scope, or lacks usable evidence, record
+a skip plan with a specific reason. Do not invent an entity or a category to meet a PR target.
 
 ### 4. Classify Study Type & Subject Scope
 ```bash
 study-type-classifier classify \
   --title "$TITLE" \
   --abstract "$ABSTRACT" \
-  --body-file /tmp/article.md > /tmp/study-type.json
+  --body-file "$ARTICLE_DIR/article.md" > "$ARTICLE_DIR/study-type.json"
 ```
-Check `study_type` and `subject_scope` (`human` / `animal` / `in_vitro` / `mixed`) before drafting claims.
+Map `result.label` and `result.scope` to `study_type` and `subject_scope` before drafting claims.
 
 ### 5. Archive Immutable Source Copy
 ```bash
 source-archiver capture "$URL" \
   --output-dir "${SOURCE_ARCHIVE_DIR:-./archives}" \
   ${DOI:+--doi "$DOI"} \
-  ${TITLE:+--title "$TITLE"} > /tmp/archive.json
+  ${TITLE:+--title "$TITLE"} > "$ARTICLE_DIR/archive.json"
 ```
 Add `--upload-proton` only when configured and requested. See [`references/archival.md`](references/archival.md).
+
+Use `METADATA_PATH="$(jq -er .result.metadata_path "$ARTICLE_DIR/archive.json")"`.
+Run `source-archiver verify "$METADATA_PATH" --text-out "$ARTICLE_DIR/verified.txt"`.
+Open the saved file and verify title or DOI plus substantive article text. Check for cookie
+prompts and challenge pages even after a successful capture. Record abstract-only access.
+If no usable copy can be obtained, flag the problem for review and stop before publishing.
 
 ### 6. Match Target Wiki Pages & Check Lint
 ```bash
 markdown-wiki-tools --repo "$RESEARCH_WIKI_REPO" \
   ${RESEARCH_WIKI_DOMAIN:+--domain "$RESEARCH_WIKI_DOMAIN"} \
   ${RESEARCH_WIKI_CACHE:+--cache "$RESEARCH_WIKI_CACHE"} \
-  match --title "$TITLE" --text-file /tmp/article.md --limit 5 > /tmp/candidates.json
+  match --title "$TITLE" --text-file "$ARTICLE_DIR/article.md" --limit 5 > "$ARTICLE_DIR/candidates.json"
 ```
 See [`references/wiki-tools.md`](references/wiki-tools.md) for `search`, `lint`, `tags`, and `audit-tags`.
 
 ### 7. Assemble Packet, Author Plan, Dry-Run Draft & Publish Draft PR
 
-Combine `/tmp/scrape.json` (`result`), `/tmp/study-type.json`, and `/tmp/archive.json` into `/tmp/packet.json`.
+Combine `"$ARTICLE_DIR/scrape.json"` (`result`), `"$ARTICLE_DIR/study-type.json"`, and `"$ARTICLE_DIR/archive.json"` into `"$ARTICLE_DIR/packet.json"`.
 
 **Preferred for agent-orchestrated runs (single session, zero nested LLM calls, zero KV-cache eviction on single-slot local servers):**
 1. Read `$RESEARCH_POLICY_FILE` (and `$RESEARCH_SKILL_FILE` if set) plus the target wiki file.
-2. Author `/tmp/plan.json` directly (`action`, `target_path`, `target_entity`, `study_type`, `tags`, `bullets` with verbatim `source_quote`, `heading`, `subsection`, `claim_kind`, `evidence_scope`).
+2. Author `"$ARTICLE_DIR/plan.json"` directly (`action`, `target_path`, `target_entity`, `study_type`, `tags`, `bullets` with verbatim `source_quote`, `heading`, `subsection`, `claim_kind`, `evidence_scope`).
    - Only include biological, pharmacological, or clinical **findings/outcomes** — omit pure methods, formulation, or synthesis/fabrication descriptions (e.g., how a hydrogel or assay was constructed). A concise outcome-level recap bullet under the primary condition subsection is acceptable even when individual mechanisms appear in other subsections.
+   - Check publication dates against the journal page. Use ISO dates and distinguish acceptance from publication.
+   - Compare abstract claims with results, tables and forest plots. Identify the population,
+     comparison, time point and certainty. Distinguish subgroup interactions from within-group
+     effects, and pooled results from background citations. Retain null results. If the data
+     conflict, omit the disputed claim and flag it. Avoid first-line, dose or safety advice.
 3. Validate deterministically:
    ```bash
-   wiki-research-publisher validate-plan --packet /tmp/packet.json --plan /tmp/plan.json
+   wiki-research-publisher validate-plan --packet "$ARTICLE_DIR/packet.json" --plan "$ARTICLE_DIR/plan.json"
    ```
 4. Dry-run `draft --plan` first (no LLM call; checks rendered Markdown & diff):
    ```bash
    wiki-research-publisher draft \
-     --packet /tmp/packet.json \
-     --plan /tmp/plan.json \
+     --packet "$ARTICLE_DIR/packet.json" \
+     --plan "$ARTICLE_DIR/plan.json" \
      --repo "$RESEARCH_WIKI_REPO" \
      ${RESEARCH_WIKI_DOMAIN:+--domain "$RESEARCH_WIKI_DOMAIN"}
    ```
 5. Publish a **draft PR** only when explicitly authorized by the user:
    ```bash
    wiki-research-publisher publish \
-     --packet /tmp/packet.json \
-     --plan /tmp/plan.json \
+     --packet "$ARTICLE_DIR/packet.json" \
+     --plan "$ARTICLE_DIR/plan.json" \
      --repo "$RESEARCH_WIKI_REPO" \
      ${RESEARCH_WIKI_DOMAIN:+--domain "$RESEARCH_WIKI_DOMAIN"}
    ```
 
-*(For headless/cron runs without an orchestrating agent, omit `--plan` and pass `--policy "$RESEARCH_POLICY_FILE" --backend local` or `--backend freehand`. Never pass `--backend freehand` from inside an already-running `freehand-local` session. Never pass `--ready` or auto-merge unless explicitly instructed.)*
+For scheduled runs use the controller. Leave every PR in draft for human review.
 
 For figure/image hosting, see `cloudinary-uploader` in [`references/archival.md`](references/archival.md).
 
