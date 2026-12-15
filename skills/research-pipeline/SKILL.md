@@ -80,8 +80,12 @@ Add `--upload-proton` only when configured and requested. See [`references/archi
 Use `METADATA_PATH="$(jq -er .result.metadata_path "$ARTICLE_DIR/archive.json")"`.
 Run `source-archiver verify "$METADATA_PATH" --text-out "$ARTICLE_DIR/verified.txt"`.
 Open the saved file and verify title or DOI plus substantive article text. Check for cookie
-prompts and challenge pages even after a successful capture. Record abstract-only access.
-If no usable copy can be obtained, flag the problem for review and stop before publishing.
+prompts and challenge pages even after a successful capture. When full text is unavailable, use the controller to preserve a matching, substantive
+abstract separately. Cite only findings stated there and retain its visible evidence
+note. Never infer outcomes from the title, a login page or the reference list.
+If details are missing, prefer a narrower account attributed to the authors. Keep
+null results, population and uncertainty. A contradiction or identity mismatch
+requires review. A verified abstract may proceed to a reviewed draft.
 
 ### 6. Match Target Wiki Pages & Check Lint
 ```bash
