@@ -57,7 +57,13 @@ Before drafting, check the publication status and look for a journal version of 
 For Natural Healing, identify the studied intervention and the outcome attributable to it.
 Alert words, a disease, a biomarker, a sampling technique or a prognostic association alone
 do not qualify. If the source is retracted, outside scope, or lacks usable evidence, record
-a skip plan with a specific reason. Do not invent an entity or a category to meet a PR target.
+a skip plan with a specific reason. When the main study is outside scope, also check
+a verified full introduction for an explicitly cited effect of a named natural item.
+Use a separate reviewed background_fact proposal with the exact passage and its marker.
+Cite the article actually read, disclose the unchecked underlying work and preserve
+species, preparation and uncertainty. Never promote such a statement to a trial result.
+For primary evidence preserve the overall finding before any subgroup, each ingredient,
+the exact endpoint and any small sample size given in the source quote. Do not invent an entity or a category to meet a PR target.
 
 ### 4. Classify Study Type & Subject Scope
 ```bash
