@@ -1,0 +1,9 @@
+stateDiagram-v2
+    [*] --> Missing
+    Missing --> Linked : Install
+    Linked --> Linked : Install again
+    Linked --> Missing : Uninstall owned link
+    Linked --> Stale : Skill removed
+    Stale --> Missing : Prune
+    Missing --> Occupied : Real directory exists
+    Occupied --> Occupied : Skip

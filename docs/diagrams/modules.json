@@ -1,0 +1,118 @@
+{
+  "title": "research-skills · Selected dependencies",
+  "direction": "TB",
+  "graph_attr": {
+    "bgcolor": "#ffffff",
+    "pad": "0.24",
+    "ranksep": "0.42",
+    "nodesep": "0.24",
+    "fontname": "DejaVu Sans Bold",
+    "fontsize": "16",
+    "fontcolor": "#183652"
+  },
+  "node_attr": {
+    "fontname": "DejaVu Sans",
+    "fontsize": "12",
+    "fontcolor": "#19334d",
+    "penwidth": "1.25",
+    "margin": "0.15,0.11",
+    "height": "0.53"
+  },
+  "edge_attr": {
+    "arrowsize": "0.72",
+    "color": "#596f89",
+    "penwidth": "1.25"
+  },
+  "nodes": [
+    {
+      "id": "n0",
+      "label": "scripts/install-links.sh",
+      "attrs": {
+        "color": "#4076a3",
+        "fillcolor": "#e6f1fb",
+        "style": "rounded,filled"
+      }
+    },
+    {
+      "id": "n1",
+      "label": "skills directory",
+      "attrs": {
+        "color": "#7086a1",
+        "fillcolor": "#f3f6fa",
+        "style": "rounded,filled"
+      }
+    },
+    {
+      "id": "n2",
+      "label": "research-pipeline",
+      "attrs": {
+        "color": "#7086a1",
+        "fillcolor": "#f3f6fa",
+        "style": "rounded,filled"
+      }
+    },
+    {
+      "id": "n3",
+      "label": "SKILL.md",
+      "attrs": {
+        "color": "#7086a1",
+        "fillcolor": "#f3f6fa",
+        "style": "rounded,filled"
+      }
+    },
+    {
+      "id": "n4",
+      "label": "references/scraping.md",
+      "attrs": {
+        "color": "#8d72b1",
+        "fillcolor": "#f3edff",
+        "style": "rounded,filled"
+      }
+    },
+    {
+      "id": "n5",
+      "label": "references/archival.md",
+      "attrs": {
+        "color": "#8d72b1",
+        "fillcolor": "#f3edff",
+        "style": "rounded,filled"
+      }
+    },
+    {
+      "id": "n6",
+      "label": "references/wiki-tools.md",
+      "attrs": {
+        "color": "#8d72b1",
+        "fillcolor": "#f3edff",
+        "style": "rounded,filled"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "n0",
+      "to": "n1"
+    },
+    {
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "from": "n3",
+      "to": "n5"
+    },
+    {
+      "from": "n3",
+      "to": "n6"
+    }
+  ],
+  "wrap_width": 35
+}
