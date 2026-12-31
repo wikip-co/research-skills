@@ -13,3 +13,11 @@ Start at [[scripts/install-links.sh]]. See the [system handbook](https://wikip-c
 Check that the resolved skill points into this checkout. Validate each executable separately before submitting a job.
 
 Follow [[skills/research-pipeline/SKILL.md]] for the corresponding check or workflow.
+
+## Explore
+
+Trace one operation across the commands and the component diagrams.
+
+- [[operation|Resolve an agent instruction]]
+- [[diagrams|Architecture and behavior]]
+- [All components](https://wikip-co.github.io/wikip-research-project/repositories/)
