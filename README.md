@@ -1,5 +1,7 @@
 # research-skills
 
+[Component guide](lat.md/lat.md) · [Research handbook](https://wikip-co.github.io/wikip-research-project/)
+
 [Architecture, commands, modules and behavior diagrams](docs/diagrams/README.md)
 
 Reusable AI coding-agent skill (`SKILL.md` + on-demand `references/`) for the standalone `wikip-co` research toolchain (`scholar-alerts`, `scholar-scraper`, `study-type-classifier`, `source-archiver`, `markdown-wiki-tools`, `wiki-research-publisher`, `cloudinary-uploader`):
