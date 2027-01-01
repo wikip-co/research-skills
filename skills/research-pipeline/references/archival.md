@@ -49,9 +49,11 @@ Verify `sha256`, `archive_path`, `format`, and (when uploaded) `remote_path` / `
 Credentials are loaded from `CLOUDINARY_URL` (or `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`) via environment or `--env-file`.
 
 ```bash
-# Single file
+# Single file (optional --public-id + --check-exists; --check-exists requires --public-id and single-file mode)
 cloudinary-uploader upload ./figure1.png \
   --folder "wiki/figures" \
+  --public-id "figure1" \
+  --check-exists \
   --tag "research" \
   --validate-url
 
@@ -61,12 +63,12 @@ cloudinary-uploader upload img1.png img2.webp img3.jpg \
   --concurrency 4 \
   --validate-url
 
-# Batch directory with extension filter
+# Batch directory with extension filter (do not pass --check-exists on directory/batch uploads)
 cloudinary-uploader upload ./exports/ \
   --recursive \
   --ext png,jpg,webp \
   --folder "wiki/figures" \
-  --check-exists
+  --validate-url
 
 # Inspect, list, or download
 cloudinary-uploader exists "wiki/figures/figure1"

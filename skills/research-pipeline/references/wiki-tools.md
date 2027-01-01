@@ -1,6 +1,6 @@
 # Markdown Wiki Maintenance & Matching Reference (`markdown-wiki-tools`)
 
-Always pass `--repo <path>` (plus optional `--domain <subdir>` to scope searches/matches to one topic tree, and `--cache <sqlite-path>` on large wikis for fast incremental indexing):
+Always pass `--repo <path>` (plus optional `--domain <subdir>` to scope searches/matches to one topic tree, and `--cache <sqlite-path>` on large wikis for fast incremental indexing). Keep temporary article text files inside a private directory created with `umask 077; ARTICLE_DIR="$(mktemp -d)"`:
 
 ```bash
 WIKI_ARGS=(--repo "$RESEARCH_WIKI_REPO")
@@ -24,7 +24,7 @@ Rank existing wiki pages for an incoming paper:
 ```bash
 markdown-wiki-tools "${WIKI_ARGS[@]}" match \
   --title "$TITLE" \
-  --text-file /tmp/article.md \
+  --text-file "$ARTICLE_DIR/article.md" \
   ${ALERT_HINT:+--hint "$ALERT_HINT"} \
   --limit 10
 ```

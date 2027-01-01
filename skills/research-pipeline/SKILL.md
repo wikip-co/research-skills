@@ -21,14 +21,21 @@ Confirm local paths/env vars (or pass `--env-file` / explicit flags). Never fabr
 - `RESEARCH_POLICY_FILE` / `RESEARCH_SKILL_FILE` — Editorial policy and optional distilled rules Markdown
 - `SOURCE_ARCHIVE_DIR` — Local archive directory (optional Proton Drive flags if configured)
 
-## End-to-End Workflow
+## Production Workflow Overview
 
-For unattended runs use `research-test` or `research-autopilot`. These use a bounded controller. Keep the following manual steps in a private per-article directory.
+In production, operator review and batch extraction run through:
+- **`research-dashboard`** — local triage, review, and draft-approval desk over `alerts.db` and private extraction outputs.
+- **`section_batch`** (`research-pipeline/evals/section_batch.py`, also invoked via `evals/intake.py --sections`) — bounded, quote-verified section extraction that produces review packets checked against the normalized source.
+- **`research-test` / `research-autopilot`** — bounded controller runs for single-article or scheduled unattended execution.
+
+Keep all manual step artifacts in a private per-article directory (never world-readable shared temp paths):
 
 ```bash
 umask 077
 ARTICLE_DIR="$(mktemp -d)"
 ```
+
+## End-to-End Manual Workflow
 
 ### 1. Sync & Pick Candidate Articles *(skip if given a URL/DOI/PDF directly)*
 ```bash
@@ -51,15 +58,26 @@ scholar-scraper scrape "$URL" \
   --oa-pdf-fallback \
   --markdown-out "$ARTICLE_DIR/article.md" > "$ARTICLE_DIR/scrape.json"
 ```
-Verify `"ok": true` and zero fatal `retrieval_issues`. If a publisher serves an anti-bot/CAPTCHA wall, attempt to solve the CAPTCHA or challenge. See [`references/scraping.md`](references/scraping.md).
+Verify `"ok": true` and zero fatal `retrieval_issues` (`challenge_page`, `robot_page`, `access_denied`, `empty_document`, `invalid_title`, `doi_url_mismatch`, `doi_title_mismatch`).
+
+**Never attempt to solve or bypass a CAPTCHA, anti-bot challenge, or proof-of-work gate.** When a publisher serves a challenge wall or paywall:
+1. Retry with sanctioned open-access recovery (`--oa-pdf-fallback` with `UNPAYWALL_EMAIL` configured).
+2. If a verified DOI and title are available and full text is blocked, recover a matching abstract via the sanctioned registry endpoint:
+   ```bash
+   scholar-scraper registry-abstract \
+     --doi "$DOI" \
+     --title "$TITLE" \
+     --url "$URL" > "$ARTICLE_DIR/registry-abstract.json"
+   ```
+3. If sanctioned fallbacks fail, stop and report the block to the user (the user can supply a local PDF or HTML snapshot via `--html-file`). See [`references/scraping.md`](references/scraping.md).
 
 Before drafting, check the publication status and look for a journal version of any preprint.
 For Natural Healing, identify the studied intervention and the outcome attributable to it.
 Alert words, a disease, a biomarker, a sampling technique or a prognostic association alone
 do not qualify. If the source is retracted, outside scope, or lacks usable evidence, record
-a skip plan with a specific reason. When the main study is outside scope, also check
+a skip plan (`"action": "skip"` with a specific `"skip_reason"`). When the main study is outside scope, also check
 a verified full introduction for an explicitly cited effect of a named natural item.
-Use a separate reviewed background_fact proposal with the exact passage and its marker.
+Use a separate reviewed `background_fact` proposal with the exact passage and its marker.
 Cite the article actually read, disclose the unchecked underlying work and preserve
 species, preparation and uncertainty. Never promote such a statement to a trial result.
 For primary evidence preserve the overall finding before any subgroup, each ingredient,
@@ -104,11 +122,31 @@ See [`references/wiki-tools.md`](references/wiki-tools.md) for `search`, `lint`,
 
 ### 7. Assemble Packet, Author Plan, Dry-Run Draft & Publish Draft PR
 
-Combine `"$ARTICLE_DIR/scrape.json"` (`result`), `"$ARTICLE_DIR/study-type.json"`, and `"$ARTICLE_DIR/archive.json"` into `"$ARTICLE_DIR/packet.json"`.
+Construct `"$ARTICLE_DIR/packet.json"` as a **flat `SourcePacket` JSON object** (do not nest raw tool envelopes). Required/recognized `SourcePacket` fields:
+- Required: `title`, `url` (falls back to `canonical_url` / `requested_url`)
+- Metadata from `scrape.json` (`result`): `doi`, `pmid`, `journal`, `pub_date`, `authors`, `institutions`, `abstract`, `body_markdown` (or `body_text`), `keywords`
+- From `study-type.json` (`result`): `study_type` (`result.label`), `subject_scope` (`result.scope`)
+- From `archive.json` (`result`) & retrieval state: `archive_url`, `archive_sha256`, `coverage` (e.g. `full_text` or `abstract_only`)
 
 **Preferred for agent-orchestrated runs (single session, zero nested LLM calls, zero KV-cache eviction on single-slot local servers):**
 1. Read `$RESEARCH_POLICY_FILE` (and `$RESEARCH_SKILL_FILE` if set) plus the target wiki file.
-2. Author `"$ARTICLE_DIR/plan.json"` directly (`action`, `target_path`, `target_entity`, `study_type`, `tags`, `bullets` with verbatim `source_quote`, `heading`, `subsection`, `claim_kind`, `evidence_scope`).
+2. Author `"$ARTICLE_DIR/plan.json"` directly matching `DraftPlan`:
+   - Top-level fields:
+     - `action`: `"update_existing"`, `"create_new"`, or `"skip"`
+     - `target_path`: repo-relative Markdown path
+     - `target_entity`: canonical entity name
+     - `study_type`: study type label
+     - `tags`: list of normalized tags
+     - `opening_definition`: concise opening sentence (required for `"create_new"`, optional/empty for `"update_existing"`)
+     - `skip_reason`: specific rationale when `"action": "skip"` (empty otherwise)
+     - `bullets`: list of `ClaimBullet` objects, each containing:
+       - `text`: proposed Markdown claim sentence (required)
+       - `source_quote`: verbatim quote from the verified source supporting `text` (required)
+       - `heading`: target top-level section heading (default `"## Healing Properties"`)
+       - `subsection`: condition/topic subsection heading
+       - `claim_kind`: `"source_finding"` or `"background_fact"`
+       - `evidence_scope`: `"human"`, `"animal"`, `"in_vitro"`, `"computational"`, `"review_summary"`, or `"unknown"`
+       - `certainty_quote`: verbatim source quote stating certainty, limitations, or sample/statistical qualification (when applicable)
    - Only include biological, pharmacological, or clinical **findings/outcomes** — omit pure methods, formulation, or synthesis/fabrication descriptions (e.g., how a hydrogel or assay was constructed). A concise outcome-level recap bullet under the primary condition subsection is acceptable even when individual mechanisms appear in other subsections.
    - Check publication dates against the journal page. Use ISO dates and distinguish acceptance from publication.
    - Compare abstract claims with results, tables and forest plots. Identify the population,
@@ -119,21 +157,24 @@ Combine `"$ARTICLE_DIR/scrape.json"` (`result`), `"$ARTICLE_DIR/study-type.json"
    ```bash
    wiki-research-publisher validate-plan --packet "$ARTICLE_DIR/packet.json" --plan "$ARTICLE_DIR/plan.json"
    ```
-4. Dry-run `draft --plan` first (no LLM call; checks rendered Markdown & diff):
+4. Dry-run `draft --plan` first (no LLM call; checks open PR conflicts, rendered Markdown, and captures the diff SHA-256 for approval):
    ```bash
    wiki-research-publisher draft \
      --packet "$ARTICLE_DIR/packet.json" \
      --plan "$ARTICLE_DIR/plan.json" \
      --repo "$RESEARCH_WIKI_REPO" \
-     ${RESEARCH_WIKI_DOMAIN:+--domain "$RESEARCH_WIKI_DOMAIN"}
+     ${RESEARCH_WIKI_DOMAIN:+--domain "$RESEARCH_WIKI_DOMAIN"} \
+     --check-open-pr > "$ARTICLE_DIR/draft.json"
    ```
-5. Publish a **draft PR** only when explicitly authorized by the user:
+5. Publish a **draft PR** only when explicitly authorized by the user, passing `--expected-diff-sha256` from the approved draft so publication aborts before any git write if the rendered diff changed:
    ```bash
+   DIFF_SHA256="$(jq -er .result.diff_sha256 "$ARTICLE_DIR/draft.json")"
    wiki-research-publisher publish \
      --packet "$ARTICLE_DIR/packet.json" \
      --plan "$ARTICLE_DIR/plan.json" \
      --repo "$RESEARCH_WIKI_REPO" \
-     ${RESEARCH_WIKI_DOMAIN:+--domain "$RESEARCH_WIKI_DOMAIN"}
+     ${RESEARCH_WIKI_DOMAIN:+--domain "$RESEARCH_WIKI_DOMAIN"} \
+     --expected-diff-sha256 "$DIFF_SHA256"
    ```
 
 For scheduled runs use the controller. Leave every PR in draft for human review.
