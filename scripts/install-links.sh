@@ -76,6 +76,7 @@ if [[ ${#SKILLS[@]} -eq 0 ]]; then
   exit 1
 fi
 
+# @lat: [[lat.md/operation#Resolve an agent instruction]]
 for target_dir in "${TARGETS[@]}"; do
   case "$MODE" in
     install)

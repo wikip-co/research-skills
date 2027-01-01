@@ -1,11 +1,13 @@
 {
-  "docs/diagrams/architecture.png": "63d6d70eca362244b0567889bc72d178f8debbfc2457a21e5559507d71beabbe",
-  "docs/diagrams/cli.png": "fc646e52afbcda80986521f43b215397509cf2ab0ac62c9317c0922ccc60e0bb",
+  "docs/diagrams/architecture.png": "0e43b2e8be560a190ed487d6f21bf1aff3fad4323cb7e7065d605b16c46d2f18",
+  "docs/diagrams/cli.png": "20eba9d21499c36354eaa7c6784d1b4f4b354c64435c0f271455a8bf094d78cd",
   "docs/diagrams/flow.png": "d6c948fece5d524ae189d371339c06a00c131eb616351030636c086b7dbb90f0",
   "docs/diagrams/lifecycle.png": "77fd00744da2038d37dfcdb72c8e551e7b58d373e7c37769d32228c7c65a6fc0",
-  "docs/diagrams/modules.png": "f5a6dfe8fe6958d063a0b1e75694fadbce46e1abacf230b155a407c229faa7ad",
+  "docs/diagrams/modules.png": "1c183277b84506ea057ccd9f53363c18fec08450ef1fe31f298d6f6c75854fca",
   "docs/diagrams/statechart.png": "aaa5749d1dec85c32e3dca2d06dddd05750f4f61ebda6241d764d53de2ab208c",
   "lat.md/diagrams.md": "84cae16fb41f5265defbf70615c2b340c5e87d26fbdf4151cd58c0d377d6b97c",
   "lat.md/lat.md": "61a539950d706ac42c937f48bfb08757553d0f191aaeee3eb6d816d5915a7576",
-  "lat.md/operation.md": "a1e25a2a3393ed00049d95bb1701a0f09e2bcc4cbd2c9fa8d835b7abeea7d2f3"
+  "lat.md/operation.md": "a1e25a2a3393ed00049d95bb1701a0f09e2bcc4cbd2c9fa8d835b7abeea7d2f3",
+  "scripts/install-links.sh": "c5bc2c525f25a211ec3416c3943e41565a44c0ce49adc7d89d5549a3b850252c",
+  "skills/research-pipeline/SKILL.md": "4c2c366262446201e446b6a903837a6ee96383d8effb584d4caf461093549cc4"
 }
