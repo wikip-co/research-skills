@@ -37,6 +37,8 @@ ARTICLE_DIR="$(mktemp -d)"
 
 ## End-to-End Manual Workflow
 
+Follow these nine steps in order to take one article from alert selection through verified archival, study classification, editorial review, and diff-bound draft publication.
+
 ### 1. Sync & Pick Candidate Articles *(skip if given a URL/DOI/PDF directly)*
 ```bash
 scholar-alerts sync
