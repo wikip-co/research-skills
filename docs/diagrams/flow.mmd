@@ -1,12 +1,13 @@
 flowchart TB
-    n0(["Discover SKILL.md files"])
+    n0(["Discover skills/*/SKILL.md"])
     n1{"Any skills found?"}
     n2(["Exit with error"])
-    n3["Choose target directory"]
-    n4["Inspect target entry"]
+    n3["Select target directories"]
+    n4["Prune stale owned links"]
     n5{"Existing non-link entry?"}
-    n6(["Leave it intact"])
-    n7(["Install or update link"])
+    n6(["Leave real file intact"])
+    n7["Install or update symlink"]
+    n8(["Verify with test_skill_docs.py"])
     n0 --> n1
     n1 -->|No| n2
     n1 -->|Yes| n3
@@ -14,6 +15,7 @@ flowchart TB
     n4 --> n5
     n5 -->|Yes| n6
     n5 -->|No| n7
+    n7 --> n8
     classDef pass fill:#d5f6e6,stroke:#17835e,color:#104f42
     classDef issue fill:#ffe7d8,stroke:#c95628,color:#81330a
     classDef check fill:#e4efff,stroke:#476fba,color:#103568
@@ -21,3 +23,4 @@ flowchart TB
     class n5 check
     class n2 issue
     class n6 pass
+    class n8 pass

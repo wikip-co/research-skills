@@ -1,22 +1,30 @@
 # research-skills
 
-Distribute agent instructions that invoke the independently installed research tools.
+Distribute hardened agent instructions and symlink tooling for the standalone research CLI workflow.
 
 ## Operating rule
 
-Inspect the link target and active tool versions before installation. A skill documents a workflow and cannot grant publication authority.
+Inspect symlink targets, active CLI versions, and policy guardrails before linking or invoking a skill. A skill documents safe workflows and never grants publication authority.
 
-Start at [[scripts/install-links.sh]]. See the [system handbook](https://wikip-co.github.io/wikip-research-project/) for handoffs and [component diagrams](https://github.com/wikip-co/research-skills/tree/main/docs/diagrams) for the local flow.
+- **Inputs:** Skill directories under `skills/*/` (`SKILL.md` + `references/`) and discovered agent profile directories.
+- **Entry point:** Start at [[scripts/install-links.sh]] to install, inspect (`--status`), or remove (`--uninstall`) owned symlinks without overwriting real files.
+- **Hardened workflow boundaries ([[skills/research-pipeline/SKILL.md]]):**
+  - **No CAPTCHA solving or anti-bot bypass:** Fall back only to `--oa-pdf-fallback` or `scholar-scraper registry-abstract`, or stop and report the block.
+  - **Private workspaces:** Use `umask 077` with `mktemp -d` per article (never hardcoded shared temp paths).
+  - **Diff-bound publishing:** Author flat `SourcePacket` + `DraftPlan`, run `validate-plan` and `draft --check-open-pr`, and pass `--expected-diff-sha256` to `publish` only after explicit user authorization.
+  - **Production context:** Documents `research-dashboard`, `section_batch`, and bounded controller runs alongside manual CLI steps.
+- **References:** See the [system handbook](https://wikip-co.github.io/wikip-research-project/) and [component diagrams](https://github.com/wikip-co/research-skills/tree/main/docs/diagrams).
 
 ## Verification
 
-Check that the resolved skill points into this checkout. Validate each executable separately before submitting a job.
+Run the contract test suite and verify resolved symlinks point into the intended checkout before dispatching work.
 
-Follow [[skills/research-pipeline/SKILL.md]] for the corresponding check or workflow.
+- Run `python3 -m unittest discover -s tests` ([[tests/test_skill_docs.py]]) to enforce no-CAPTCHA wording, no hardcoded temp paths, full `SourcePacket`/`DraftPlan` schemas, valid `cloudinary-uploader` flags, and CLI `--help` parity.
+- Inspect active links with `./scripts/install-links.sh --status` and check [[skills/research-pipeline/SKILL.md]] against installed executables.
 
 ## Explore
 
-Trace one operation across the commands and the component diagrams.
+Trace skill installation, workflow boundaries, and contract tests across the guide and diagrams.
 
 - [[operation|Resolve an agent instruction]]
 - [[diagrams|Architecture and behavior]]

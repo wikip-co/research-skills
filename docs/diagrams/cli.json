@@ -29,57 +29,51 @@
   "nodes": [
     {
       "id": "n0",
-      "label": "install-links.sh",
+      "label": "Operator commands",
       "icon": "programming.language.Bash",
-      "description": "Manage skill links"
+      "description": "Install or verify skills"
     },
     {
       "id": "n1",
-      "label": "Default install",
+      "label": "install-links.sh",
       "icon": "digitalocean.storage.Folder",
-      "description": "Use discovered targets"
+      "description": "Link & prune stale skills"
     },
     {
       "id": "n2",
       "label": "--status",
       "icon": "azure.general.Search",
-      "description": "Check current links"
+      "description": "Check resolved symlinks"
     },
     {
       "id": "n3",
       "label": "--uninstall",
       "icon": "azure.general.GlobeSuccess",
-      "description": "Select removal mode"
+      "description": "Remove owned symlinks"
     },
     {
       "id": "n4",
       "label": "--target DIR",
       "icon": "azure.general.Gear",
-      "description": "Choose a directory"
+      "description": "Override profile dirs"
     },
     {
       "id": "n5",
-      "label": "Link skills",
+      "label": "unittest discover",
+      "icon": "programming.language.Python",
+      "description": "Run test_skill_docs.py"
+    },
+    {
+      "id": "n6",
+      "label": "Active skill links",
       "icon": "ibm.general.TransformationConnectivity",
       "description": "Point to this checkout"
     },
     {
-      "id": "n6",
-      "label": "Inspect targets",
-      "icon": "azure.general.Search",
-      "description": "Resolve destinations"
-    },
-    {
       "id": "n7",
-      "label": "Remove owned links",
-      "icon": "azure.general.GlobeSuccess",
-      "description": "Preserve unrelated files"
-    },
-    {
-      "id": "n8",
-      "label": "Override discovery",
-      "icon": "digitalocean.storage.Folder",
-      "description": "Use explicit path"
+      "label": "Contract check report",
+      "icon": "ibm.general.Monitoring",
+      "description": "Policy, schemas, CLI flags"
     }
   ],
   "edges": [
@@ -100,8 +94,12 @@
       "to": "n4"
     },
     {
-      "from": "n1",
+      "from": "n0",
       "to": "n5"
+    },
+    {
+      "from": "n1",
+      "to": "n6"
     },
     {
       "from": "n2",
@@ -109,11 +107,15 @@
     },
     {
       "from": "n3",
-      "to": "n7"
+      "to": "n6"
     },
     {
       "from": "n4",
-      "to": "n8"
+      "to": "n6"
+    },
+    {
+      "from": "n5",
+      "to": "n7"
     }
   ],
   "wrap_width": 26,

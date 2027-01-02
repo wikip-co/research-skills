@@ -31,43 +31,43 @@
       "id": "n0",
       "label": "scripts/install-links.sh",
       "icon": "programming.language.Bash",
-      "description": "Create and inspect links"
+      "description": "Link, prune, and inspect"
     },
     {
       "id": "n1",
-      "label": "skills directory",
+      "label": "skills/research-pipeline",
       "icon": "digitalocean.storage.Folder",
-      "description": "Store agent playbooks"
+      "description": "Research workflow skill"
     },
     {
       "id": "n2",
-      "label": "research-pipeline",
-      "icon": "digitalocean.storage.Folder",
-      "description": "Group research guidance"
+      "label": "SKILL.md",
+      "icon": "programming.flowchart.Document",
+      "description": "Schemas & safety stops"
     },
     {
       "id": "n3",
-      "label": "SKILL.md",
-      "icon": "programming.flowchart.Document",
-      "description": "Define the workflow"
+      "label": "references/scraping.md",
+      "icon": "digitalocean.network.Domain",
+      "description": "OA PDF & registry-abstract"
     },
     {
       "id": "n4",
-      "label": "references/scraping.md",
-      "icon": "digitalocean.network.Domain",
-      "description": "Guide article retrieval"
+      "label": "references/archival.md",
+      "icon": "programming.flowchart.MultipleDocuments",
+      "description": "Archiver & Cloudinary rules"
     },
     {
       "id": "n5",
-      "label": "references/archival.md",
-      "icon": "programming.flowchart.MultipleDocuments",
-      "description": "Guide source capture"
+      "label": "references/wiki-tools.md",
+      "icon": "azure.general.Search",
+      "description": "Check-ref, match, lint"
     },
     {
       "id": "n6",
-      "label": "references/wiki-tools.md",
-      "icon": "azure.general.Search",
-      "description": "Guide page matching"
+      "label": "tests/test_skill_docs.py",
+      "icon": "programming.language.Python",
+      "description": "Enforce policy & CLI parity"
     }
   ],
   "edges": [
@@ -84,16 +84,28 @@
       "to": "n3"
     },
     {
-      "from": "n3",
+      "from": "n2",
       "to": "n4"
     },
     {
-      "from": "n3",
+      "from": "n2",
       "to": "n5"
     },
     {
-      "from": "n3",
-      "to": "n6"
+      "from": "n6",
+      "to": "n2"
+    },
+    {
+      "from": "n6",
+      "to": "n3"
+    },
+    {
+      "from": "n6",
+      "to": "n4"
+    },
+    {
+      "from": "n6",
+      "to": "n5"
     }
   ],
   "wrap_width": 26,

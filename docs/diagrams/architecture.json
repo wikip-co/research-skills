@@ -31,49 +31,49 @@
       "id": "n0",
       "label": "Skill repository",
       "icon": "onprem.vcs.Git",
-      "description": "Version agent guidance"
+      "description": "SKILL.md, references, tests"
     },
     {
       "id": "n1",
-      "label": "Link installer",
+      "label": "install-links.sh",
       "icon": "programming.language.Bash",
-      "description": "Discover link targets"
+      "description": "Link into agent profiles"
     },
     {
       "id": "n2",
-      "label": "Agent skill directory",
+      "label": "Agent skill dirs",
       "icon": "digitalocean.storage.Folder",
-      "description": "Expose installed skills"
+      "description": "Expose active checkout"
     },
     {
       "id": "n3",
-      "label": "Research instructions",
+      "label": "Hardened SKILL.md",
       "icon": "programming.flowchart.Document",
-      "description": "Describe task boundaries"
+      "description": "No-CAPTCHA, mktemp, schemas"
     },
     {
       "id": "n4",
-      "label": "Scraping reference",
-      "icon": "digitalocean.network.Domain",
-      "description": "Retrieve article data"
+      "label": "Production tools",
+      "icon": "ibm.general.Monitoring",
+      "description": "dashboard & section_batch"
     },
     {
       "id": "n5",
-      "label": "Archival reference",
-      "icon": "programming.flowchart.MultipleDocuments",
-      "description": "Preserve source copies"
+      "label": "Sanctioned retrieval",
+      "icon": "digitalocean.network.Domain",
+      "description": "OA PDF & registry-abstract"
     },
     {
       "id": "n6",
-      "label": "Wiki reference",
-      "icon": "azure.general.Search",
-      "description": "Inspect wiki content"
+      "label": "Archive & wiki refs",
+      "icon": "programming.flowchart.MultipleDocuments",
+      "description": "Verify archive & match"
     },
     {
       "id": "n7",
-      "label": "Standalone CLIs",
-      "icon": "programming.language.Bash",
-      "description": "Run installed tools"
+      "label": "Diff-bound publisher",
+      "icon": "azure.general.GlobeSuccess",
+      "description": "--check-open-pr & diff SHA"
     }
   ],
   "edges": [

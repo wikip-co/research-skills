@@ -1,8 +1,8 @@
 # research-skills diagrams
 
-This repository distributes instructions through symlinks. The linked skill calls tools installed independently.
+This repository distributes hardened agent instructions through symlinks and verifies skill contracts with `tests/test_skill_docs.py`. The linked skill invokes independently installed tools.
 
-[Source entry point](../../scripts/install-links.sh) · [Research atlas](https://wikip-co.github.io/wikip-research-project/architecture/) · Reviewed December 31, 2026
+[Source entry point](../../scripts/install-links.sh) · [Research atlas](https://wikip-co.github.io/wikip-research-project/architecture/) · Reviewed January 2, 2027
 
 [Architecture](#architecture) · [Flowchart](#flowchart) · [State machine](#state-machine) · [CLI architecture](#cli-architecture) · [Module map](#module-map) · [Checked statechart](#checked-statechart)
 

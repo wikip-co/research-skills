@@ -1,39 +1,41 @@
 # research-skills diagrams
 
+Visual architecture, symlink CLI surface, install flow, and lifecycle for distributing hardened agent skills.
+
 Follow [[operation|the operating guide]] alongside these views. The [editable gallery](https://github.com/wikip-co/research-skills/tree/main/docs/diagrams) includes the source models and verification notes.
 
 ## Architecture
 
-Identify the inputs, local processing and external dependencies.
+Skill repository, symlink installer, hardened `SKILL.md` boundaries, production tools, and standalone CLIs.
 
 ![research-skills Architecture](../docs/diagrams/architecture.png)
 
 ## Flow and failure paths
 
-Follow a successful operation and its early exits.
+Skill discovery, non-symlink conflict safety stop, stale-link pruning, and contract validation exits.
 
 ![research-skills Flow and failure paths](../docs/diagrams/flow.png)
 
 ## Module dependencies
 
-Locate the code responsible for each handoff.
+Installer script, `SKILL.md`, on-demand references, and `tests/test_skill_docs.py` contract checks.
 
 ![research-skills Module dependencies](../docs/diagrams/modules.png)
 
 ## Command entry points
 
-Match the command or control to its implementation.
+`install-links.sh` modes (`install`, `--status`, `--uninstall`, `--target`) plus `unittest` verification.
 
 ![research-skills Command entry points](../docs/diagrams/cli.png)
 
 ## State machine
 
-Check when the operation can finish or require intervention.
+Symlink lifecycle across missing, linked, stale-pruned, and occupied non-symlink states.
 
 ![research-skills State machine](../docs/diagrams/lifecycle.png)
 
 ## Checked statechart
 
-Inspect the modeled transitions alongside the bounded verification report.
+Bounded TLA+ verification of the owned-symlink removal path and refusal exits.
 
 ![research-skills Checked statechart](../docs/diagrams/statechart.png)
