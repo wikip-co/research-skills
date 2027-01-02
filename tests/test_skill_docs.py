@@ -8,14 +8,17 @@ import subprocess
 import unittest
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-SKILL_DIR = REPO_ROOT / "skills" / "research-pipeline"
+SKILLS_ROOT = REPO_ROOT / "skills"
+SKILL_DIR = SKILLS_ROOT / "research-pipeline"
 SKILL_MD = SKILL_DIR / "SKILL.md"
 REFS_DIR = SKILL_DIR / "references"
+AUDIT_SKILL_DIR = SKILLS_ROOT / "wikip-content-audit"
+AUDIT_SKILL_MD = AUDIT_SKILL_DIR / "SKILL.md"
 
 
 class SkillDocsContractTests(unittest.TestCase):
     def _all_skill_markdown(self) -> list[Path]:
-        return sorted(SKILL_DIR.rglob("*.md"))
+        return sorted(SKILLS_ROOT.rglob("*.md"))
 
     def test_no_captcha_solving_instructions(self) -> None:
         forbidden = [
@@ -187,6 +190,20 @@ class SkillDocsContractTests(unittest.TestCase):
                             help_text,
                             f"Flag {flag} documented for {cli} {subcmd} missing from --help",
                         )
+
+
+    def test_wikip_content_audit_guardrails(self) -> None:
+        self.assertTrue(AUDIT_SKILL_MD.is_file(), "wikip-content-audit/SKILL.md missing")
+        audit_text = AUDIT_SKILL_MD.read_text(encoding="utf-8")
+        for token in (
+            "Never auto-merge",
+            "git worktree",
+            "markdown-wiki-tools",
+            "registry-abstract",
+            "mktemp -d",
+            "umask 077",
+        ):
+            self.assertIn(token, audit_text, f"Missing audit guardrail in wikip-content-audit: {token}")
 
 
 if __name__ == "__main__":

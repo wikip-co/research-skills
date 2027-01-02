@@ -22,7 +22,9 @@ Reusable AI coding-agent skill (`SKILL.md` + on-demand `references/`) and symlin
 | [`skills/research-pipeline/references/scraping.md`](skills/research-pipeline/references/scraping.md) | `scholar-scraper` backends, `--oa-pdf-fallback`, `registry-abstract`, validation issues, and `study-type-classifier` |
 | [`skills/research-pipeline/references/wiki-tools.md`](skills/research-pipeline/references/wiki-tools.md) | `markdown-wiki-tools` citation checks, page matching, search, lint, and tag audits |
 | [`skills/research-pipeline/references/archival.md`](skills/research-pipeline/references/archival.md) | `source-archiver` capture/verify + optional Proton Drive upload, and optional `cloudinary-uploader` usage |
-| [`tests/test_skill_docs.py`](tests/test_skill_docs.py) | Contract tests checking no-CAPTCHA policy, no hardcoded temp paths, schemas, flags, and CLI `--help` parity |
+| [`skills/wikip-content-audit/SKILL.md`](skills/wikip-content-audit/SKILL.md) | Periodic post-publication audit of `wikip-co/content` & live `wikip.co` pages opening review-only fix/removal PRs (never auto-merges) |
+| [`skills/wikip-content-audit/references/audit-checklist.md`](skills/wikip-content-audit/references/audit-checklist.md) | Six-layer audit rubric (structure, scope, retraction, claim fidelity, live site) and PR evidence template |
+| [`tests/test_skill_docs.py`](tests/test_skill_docs.py) | Contract tests checking no-CAPTCHA policy, no hardcoded temp paths, schemas, audit guardrails, flags, and CLI `--help` parity |
 
 ## Production Workflow vs. Manual Skill Steps
 

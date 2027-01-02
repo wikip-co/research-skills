@@ -6,9 +6,9 @@
   "docs/diagrams/modules.png": "6db93dba3574eefd561639113708262f0073eae0687188cb322deba584c384ec",
   "docs/diagrams/statechart.png": "aaa5749d1dec85c32e3dca2d06dddd05750f4f61ebda6241d764d53de2ab208c",
   "lat.md/diagrams.md": "f673745193ccd7cbf7d1e3390927d795cc158d5a182dc5fd2b1804b55814ff24",
-  "lat.md/lat.md": "4370e6d92c54b286292ebe347943dc21c9ea1d3563cd168088f8e1451205d639",
+  "lat.md/lat.md": "2ebfc65c60387b62d522b49ab85eab05b44f3a4def2af93db3d75d7ab60d8cb5",
   "lat.md/operation.md": "c8c528493835a8131249d7d40f2e31fa9d7db5f6b2f121fb6e26873d7996ce1e",
   "scripts/install-links.sh": "c5bc2c525f25a211ec3416c3943e41565a44c0ce49adc7d89d5549a3b850252c",
   "skills/research-pipeline/SKILL.md": "7b21209ddb0606460cde581ecd669ff7337695164fb9c363a05235684fe45c93",
-  "tests/test_skill_docs.py": "b3915d57dee3edd392ce72d1acf5734b6861f7ce455b97d5339cf2874ca4eed5"
+  "tests/test_skill_docs.py": "a7e649e8b1d7b11f0222df4df97259b27c57e8e554fd886e4e33ee5a2a7bd7a8"
 }

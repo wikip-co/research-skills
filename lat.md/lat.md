@@ -12,6 +12,7 @@ Inspect symlink targets, active CLI versions, and policy guardrails before linki
   - **No CAPTCHA solving or anti-bot bypass:** Fall back only to `--oa-pdf-fallback` or `scholar-scraper registry-abstract`, or stop and report the block.
   - **Private workspaces:** Use `umask 077` with `mktemp -d` per article (never hardcoded shared temp paths).
   - **Diff-bound publishing:** Author flat `SourcePacket` + `DraftPlan`, run `validate-plan` and `draft --check-open-pr`, and pass `--expected-diff-sha256` to `publish` only after explicit user authorization.
+  - **Post-publication content auditing (`skills/wikip-content-audit/SKILL.md`):** Periodically audits `wikip-co/content` and live `wikip.co` pages for scope, citation, retraction, lint, and claim-fidelity defects, opening review-only PRs in isolated worktrees (never auto-merging).
   - **Production context:** Documents `research-dashboard`, `section_batch`, and bounded controller runs alongside manual CLI steps.
 - **References:** See the [system handbook](https://wikip-co.github.io/wikip-research-project/) and [component diagrams](https://github.com/wikip-co/research-skills/tree/main/docs/diagrams).
 
